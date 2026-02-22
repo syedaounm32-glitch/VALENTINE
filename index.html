@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohtarma Ji 💜</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Press Start 2P', cursive;
+  background:linear-gradient(135deg,#fbcfe8,#e9d5ff);
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+}
+
+/* BIGGER Dark Purple Floating Hearts */
+.heart{
+  position:absolute;
+  color:#6b21a8;
+  font-size:28px;
+  animation:float 14s linear infinite;
+  opacity:0.9;
+}
+
+@keyframes float{
+  0%{ transform:translateY(100vh) scale(0.8); opacity:0;}
+  20%{ opacity:1;}
+  100%{ transform:translateY(-10vh) scale(1.3); opacity:0;}
+}
+
+/* Sparkle Trail */
+.sparkle{
+  position:absolute;
+  font-size:16px;
+  pointer-events:none;
+  animation:sparkleFade 0.8s linear forwards;
+}
+
+@keyframes sparkleFade{
+  0%{opacity:1; transform:scale(1);}
+  100%{opacity:0; transform:scale(0);}
+}
+
+/* Wrapper */
+.wrapper{
+  width:95%;
+  max-width:650px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  position:relative;
+}
+
+/* BIGGER Envelope Page */
+.envelope-page{
+  width:100%;
+  background:#fff0f6;
+  border:12px solid #9333ea;
+  box-shadow:16px 16px 0 #c084fc;
+  padding:60px 30px;
+  text-align:center;
+  animation:fadeIn 0.5s ease;
+}
+
+.envelope{
+  width:300px;
+  height:220px;
+  background:#f9a8d4;
+  border:10px solid #7e22ce;
+  margin:40px auto;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+  transition:0.4s ease;
+  box-shadow:12px 12px 0 #c084fc;
+}
+
+.envelope:hover{
+  transform:scale(1.1) rotate(-3deg);
+}
+
+.envelope span{
+  font-size:90px;
+}
+
+.first-text{
+  font-size:14px;
+  color:#6b21a8;
+  margin-bottom:30px;
+  line-height:1.6;
+}
+
+/* Card */
+.card{
+  display:none;
+  width:100%;
+  background:#fff0f6;
+  border:12px solid #9333ea;
+  box-shadow:16px 16px 0 #c084fc;
+  padding:50px 30px;
+  text-align:center;
+  animation:fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(0.7);}
+  to{opacity:1; transform:scale(1);}
+}
+
+.pixel-cat{
+  font-size:120px;
+  margin:30px 0;
+  animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-18px);}
+}
+
+.question{
+  font-size:14px;
+  color:#6b21a8;
+  margin-bottom:30px;
+}
+
+button{
+  font-family:'Press Start 2P';
+  font-size:12px;
+  padding:15px 25px;
+  margin:10px;
+  background:#fbcfe8;
+  border:6px solid #7e22ce;
+  color:#6b21a8;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+button:active{
+  transform:scale(0.9);
+}
+
+/* Success */
+.success{
+  display:none;
+  width:100%;
+  background:#fff0f6;
+  border:12px solid #9333ea;
+  box-shadow:16px 16px 0 #c084fc;
+  padding:60px 30px;
+  text-align:center;
+  animation:pop 0.4s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(0);}
+  to{transform:scale(1);}
+}
+
+.success h1{
+  font-size:16px;
+  color:#7e22ce;
+  margin-bottom:20px;
+}
+
+.success p{
+  font-size:12px;
+  color:#6b21a8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <!-- FIRST PAGE -->
+  <div class="envelope-page" id="firstPage">
+
+    <div class="first-text">
+      mohtarma ji, will you be my valentine? 💜
+    </div>
+
+    <div class="envelope" onclick="openCard()">
+      <span>💌</span>
+    </div>
+
+  </div>
+
+  <!-- SECOND PAGE -->
+  <div class="card" id="card">
+    <div class="pixel-cat">🐱💖</div>
+    <div class="question">
+      Say yes or I cry dramatically.
+    </div>
+
+    <button onclick="yesClick()">YES</button>
+    <button id="noBtn" onclick="noClick()">NO</button>
+  </div>
+
+  <!-- SUCCESS PAGE -->
+  <div class="success" id="success">
+    <h1>THANK YOU JI 😛</h1>
+    <div class="pixel-cat">🐱💜</div>
+    <p>AHAHAHAHAHHA</p>
+  </div>
+
+</div>
+
+<script>
+
+/* Floating hearts */
+for(let i=0;i<35;i++){
+  let heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="♥";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(Math.random()*6+8)+"s";
+  document.body.appendChild(heart);
+}
+
+/* Sparkle trail */
+document.addEventListener("mousemove", sparkle);
+document.addEventListener("touchmove", function(e){
+  sparkle(e.touches[0]);
+});
+
+function sparkle(e){
+  let spark=document.createElement("div");
+  spark.className="sparkle";
+  spark.innerHTML="✨";
+  spark.style.left=e.clientX+"px";
+  spark.style.top=e.clientY+"px";
+  document.body.appendChild(spark);
+
+  setTimeout(()=>{ spark.remove(); },800);
+}
+
+function openCard(){
+  document.getElementById("firstPage").style.display="none";
+  document.getElementById("card").style.display="block";
+}
+
+function yesClick(){
+  document.getElementById("card").style.display="none";
+  document.getElementById("success").style.display="block";
+}
+
+function noClick(){
+  const btn=document.getElementById("noBtn");
+  btn.style.position="absolute";
+  btn.style.top=Math.random()*70+"%";
+  btn.style.left=Math.random()*70+"%";
+}
+
+</script>
+
+</body>
+</html>
